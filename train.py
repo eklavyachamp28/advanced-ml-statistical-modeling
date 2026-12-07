@@ -37,6 +37,8 @@ def permutation_p(y, a, b, repeats=1000, seed=42):
 
 
 def train(trials=12, seed=42, explain=True, track=True):
+    if trials < 1:
+        raise ValueError("trials must be at least 1")
     X, y = make_classification(n_samples=3500, n_features=20, n_informative=10,
         n_redundant=4, weights=[0.94, 0.06], random_state=seed)
     dev_x, test_x, dev_y, test_y = train_test_split(
