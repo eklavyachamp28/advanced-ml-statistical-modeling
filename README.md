@@ -9,3 +9,7 @@ The script uses a stratified untouched holdout set, three-fold CV on development
 ## Quick experiment run
 
 Use `python train.py --trials 2 --no-shap --no-mlflow` for a short synthetic-data run without generating SHAP plots or writing to an MLflow tracking store. Check `outputs/metrics.json` for the resulting metrics. Use the default trial count for a more representative comparison.
+
+## Reading the experiment metrics
+
+`cv_pr_auc` is the tuning score from development folds. Use `pr_auc` and `baseline_pr_auc` to compare the final models on the same untouched holdout. `pr_auc_difference` reports the absolute difference between those two scores, and `pr_auc_ci95` is a bootstrap interval for the XGBoost score itself.
