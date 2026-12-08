@@ -13,3 +13,11 @@ def test_identical_models():
     y = np.array([0, 1, 0, 1])
     p = np.array([.1, .9, .2, .8])
     assert permutation_p(y, p, p, repeats=50) == 1
+
+
+def test_zero_trials_rejected_before_training():
+    import pytest
+    from train import train
+
+    with pytest.raises(ValueError, match="trials must be at least 1"):
+        train(trials=0)
