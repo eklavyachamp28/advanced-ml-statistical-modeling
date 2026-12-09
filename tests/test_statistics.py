@@ -21,3 +21,12 @@ def test_zero_trials_rejected_before_training():
 
     with pytest.raises(ValueError, match="trials must be at least 1"):
         train(trials=0)
+
+
+def test_permutation_p_is_symmetric():
+    y = np.array([0, 1, 0, 1])
+    better = np.array([.1, .9, .2, .8])
+    worse = np.array([.9, .1, .8, .2])
+    assert permutation_p(y, better, worse, repeats=100) == permutation_p(
+        y, worse, better, repeats=100
+    )
