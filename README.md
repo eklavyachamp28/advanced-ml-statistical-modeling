@@ -13,3 +13,5 @@ Use `python train.py --trials 2 --no-shap --no-mlflow` for a short synthetic-dat
 ## Reading the experiment metrics
 
 `cv_pr_auc` is the tuning score from development folds. Use `pr_auc` and `baseline_pr_auc` to compare the final models on the same untouched holdout. `pr_auc_difference` reports the absolute difference between those two scores, and `pr_auc_ci95` is a bootstrap interval for the XGBoost score itself.
+
+The paired permutation test swaps the two models’ predictions within each holdout example and recomputes the average-precision difference. The two-sided p-value reflects how often the shuffled differences are at least as large in magnitude as the observed difference. Report it alongside the observed effect size, especially when comparing variants on synthetic data.
