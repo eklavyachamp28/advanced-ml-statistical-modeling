@@ -30,3 +30,11 @@ def test_permutation_p_is_symmetric():
     assert permutation_p(y, better, worse, repeats=100) == permutation_p(
         y, worse, better, repeats=100
     )
+
+
+def test_bootstrap_interval_is_reproducible_with_same_seed():
+    y = np.array([0, 1, 0, 1, 1, 0])
+    scores = np.array([.4, .6, .8, .7, .2, .1])
+    assert bootstrap_ci(y, scores, n=100, seed=7) == bootstrap_ci(
+        y, scores, n=100, seed=7
+    )
