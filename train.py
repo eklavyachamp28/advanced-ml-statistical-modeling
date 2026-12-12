@@ -78,8 +78,8 @@ def train(trials=12, seed=42, explain=True, track=True):
         roc_auc=float(roc_auc_score(test_y, a)),
         baseline_pr_auc=float(average_precision_score(test_y, b)),
         pr_auc_difference=float(average_precision_score(test_y, a) - average_precision_score(test_y, b)),
-        pr_auc_ci95=bootstrap_ci(test_y, a),
-        paired_permutation_p=float(permutation_p(test_y, a, b)),
+        pr_auc_ci95=bootstrap_ci(test_y, a, seed=seed),
+        paired_permutation_p=float(permutation_p(test_y, a, b, seed=seed)),
         cv_pr_auc=float(study.best_value))
     out = Path("outputs")
     out.mkdir(exist_ok=True)
@@ -108,8 +108,9 @@ def train(trials=12, seed=42, explain=True, track=True):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--trials", type=int, default=12)
+    parser.add_argument("--seed", type=int, default=42, help="Random seed for the experiment")
     parser.add_argument("--no-shap", action="store_true")
     parser.add_argument("--no-mlflow", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(train(trials=args.trials, explain=not args.no_shap,
+    print(json.dumps(train(trials=args.trials, seed=args.seed, explain=not args.no_shap,
         track=not args.no_mlflow), indent=2))
