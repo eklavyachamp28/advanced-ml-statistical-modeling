@@ -8,7 +8,7 @@ The script uses a stratified untouched holdout set, three-fold CV on development
 
 ## Quick experiment run
 
-Use `python train.py --trials 2 --no-shap --no-mlflow` for a short synthetic-data run without generating SHAP plots or writing to an MLflow tracking store. Check `outputs/metrics.json` for the resulting metrics. Use the default trial count for a more representative comparison.
+Use `python train.py --trials 2 --no-shap --no-mlflow` for a short synthetic-data run without generating SHAP plots or writing to an MLflow tracking store. Check `outputs/metrics.json` for the resulting metrics. Use the default trial count for a more representative comparison. Pass `--seed 7` to use a different seed for data generation, training, and statistical evaluation. The metrics file is overwritten on each run, so copy it before starting another experiment if you need to compare runs.
 
 ## Reading the experiment metrics
 
