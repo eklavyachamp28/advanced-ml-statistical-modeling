@@ -14,16 +14,22 @@ import optuna
 
 
 def bootstrap_ci(y, scores, n=300, seed=42):
+    if n < 1:
+        raise ValueError("bootstrap resamples must be at least 1")
     rng = np.random.default_rng(seed)
     values = []
     for _ in range(n):
         ids = rng.integers(0, len(y), len(y))
         if len(np.unique(y[ids])) == 2:
             values.append(average_precision_score(y[ids], scores[ids]))
+    if not values:
+        raise ValueError("no bootstrap resample contained both classes")
     return np.quantile(values, [0.025, 0.975]).tolist()
 
 
 def permutation_p(y, a, b, repeats=1000, seed=42):
+    if repeats < 1:
+        raise ValueError("permutation repeats must be at least 1")
     rng = np.random.default_rng(seed)
     observed = average_precision_score(y, a) - average_precision_score(y, b)
     extreme = 0
