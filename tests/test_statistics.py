@@ -38,3 +38,16 @@ def test_bootstrap_interval_is_reproducible_with_same_seed():
     assert bootstrap_ci(y, scores, n=100, seed=7) == bootstrap_ci(
         y, scores, n=100, seed=7
     )
+
+
+def test_resampling_requires_valid_inputs():
+    import pytest
+
+    labels = np.array([0, 1])
+    scores = np.array([.1, .9])
+    with pytest.raises(ValueError, match="resamples must be at least 1"):
+        bootstrap_ci(labels, scores, n=0)
+    with pytest.raises(ValueError, match="both classes"):
+        bootstrap_ci(np.zeros(2), scores, n=10)
+    with pytest.raises(ValueError, match="repeats must be at least 1"):
+        permutation_p(labels, scores, scores, repeats=0)
