@@ -51,3 +51,13 @@ def test_resampling_requires_valid_inputs():
         bootstrap_ci(np.zeros(2), scores, n=10)
     with pytest.raises(ValueError, match="repeats must be at least 1"):
         permutation_p(labels, scores, scores, repeats=0)
+
+
+def test_permutation_test_detects_a_strong_ranking_difference():
+    labels = np.tile([0, 1], 20)
+    better = np.where(labels == 1, .9, .1)
+    worse = 1 - better
+
+    p_value = permutation_p(labels, better, worse, repeats=199, seed=17)
+
+    assert 0 < p_value < .05
